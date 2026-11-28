@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navigation Bar -->
+    <header>
+        <h2>Welcome, <span id="welcome"></span></h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#add">Add</a>
+            <a href="#monthly-report">Monthly Report</a>
+            <a href="#chart">Charts</a>
+            <a href="#filter-section">Filter</a>
+            <a href="#recent">Recent</a>
+            <button id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1>Expense Tracker</h1>
+        <h2>Dashboard Overview</h2>
+
+        <!-- Summary Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Income</h3>
+                <p id="income">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Expense</h3>
+                <p id="expense">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>Balance</h3>
+                <p id="balance">₹0</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="monthly-report" class="report-section">
+
+        <h2>Monthly Financial Report</h2>
+
+        <label for="reportMonth">Select Month:</label>
+
+        <input type="month" id="reportMonth">
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Monthly Income</h3>
+                <p id="monthlyIncome">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>Monthly Expenses</h3>
+                <p id="monthlyExpense">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>Monthly Savings</h3>
+                <p id="monthlySavings">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>Savings Percentage</h3>
+                <p id="savingsPercentage">0%</p>
+            </div>
+
+        </div>
+
+        <h3 id="topCategory">
+            Highest Spending Category: None
+        </h3>
+
+    </section>
+
+    <section id="chart" class="charts-section">
+        <h2>Expense Analytics</h2>
+
+        <div class="charts-container">
+
+            <div class="chart-card">
+                <h3>Expense by Category</h3>
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Monthly Income vs Expense</h3>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+
+        </div>
+    </section>
+
+
+<!-- Add Transaction -->
+    
+    <section id="add" class="form">
+        <h2>Add Transaction</h2>
+
+        <input type="text" id="description"
+            placeholder="Enter Description">
+
+        <input type="number" id="amount"
+            placeholder="Enter Amount" min="0.01" step="0.01">
+
+        <select id="type">
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+
+        <select id="category">
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Education">Education</option>
+            <option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <select id="paymentMethod">
+            <option value="UPI">UPI</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <input type="date" id="date">
+
+        <button id="addBtn" type="button">Add Transaction</button>
+    </section>
+
+
+    <!-- Filter Section -->
+    <section id="filter-section" class="filter-section">
+
+        <h2>Search and Filter Transactions</h2>
+
+        <!-- Search -->
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by description..."
+        >
+
+        <!-- Transaction Type -->
+        <select id="filter">
+            <option value="All">All Transactions</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+
+        <!-- Category -->
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Education">Education</option>
+            <option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Salary">Salary</option>
+            <option value="Freelancing">Freelancing</option>
+            <option value="Business">Business</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <!-- Date Filter -->
+        <input type="date" id="dateFilter">
+
+        <!-- Sorting -->
+        <select id="sortBy">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="high">Amount: High to Low</option>
+            <option value="low">Amount: Low to High</option>
+        </select>
+
+    </section>
+
+
+<!-- Recent Transactions -->
+    <section id="recent">
+        <h2>Recent Transactions</h2>
+
+        <ul id="transactionList"></ul>
+
+        <button type="button" onclick="exportCSV()">Download Transactions (CSV)</button>
+    </section>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Register</title>
+
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+    <div class="register-box">
+
+        <h1>Create Account</h1>
+        <p>Register to use Expense Tracker</p>
+
+        <!-- Username -->
+        <input type="text" id="username" placeholder="Enter Username" required>
+        <small id="userError"></small>
+
+        <!-- Email -->
+        <input type="email" id="email" placeholder="Enter Email" required>
+        <small id="emailError"></small>
+
+        <!-- Password -->
+        <input type="password" id="password" placeholder="Enter Password" required>
+        <small id="passwordError"></small>
+        <label>
+            <input type="checkbox" onclick="showPassword()">
+            Show Password
+        </label>
+
+        <!-- Confirm Password -->
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <small id="confirmError"></small>
+        <label>
+            <input type="checkbox" onclick="showConfirmPassword()">
+            Show Password
+        </label>
+
+        <button onclick="registerUser()">
+            Register
+        </button>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </div>
+
+    <script src="js/register.js"></script>
+</body>
+</html>
